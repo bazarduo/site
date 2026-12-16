@@ -18,3 +18,19 @@
 
 #welcomeGuide{width:min(440px,calc(100vw - 32px));max-height:90dvh;overflow:auto;border:1px solid #222;background:white;color:#111;padding:26px;font:14px/1.5 monospace;box-sizing:border-box}#welcomeGuide::backdrop{background:#ffffffb8;backdrop-filter:blur(3px)}#welcomeGuide h2{font-size:30px;margin:12px 0 0}#welcomeGuide h3{font-size:15px;font-weight:normal;margin:0 0 20px}.guideLang{display:flex;justify-content:flex-end;align-items:center;gap:6px}.welcomeRows p{display:flex;gap:16px;align-items:center;border-top:1px solid #ddd;padding:12px 0;margin:0}.welcomeRows b{font-size:25px;min-width:28px}.guidePrimary{background:#222!important;color:white!important;padding:10px 14px!important;border:1px solid #222!important}.guideSkip{display:block;margin:10px auto 0}#welcomeGuide .guidePrimary{width:100%}#guidedTour{position:fixed;bottom:55px;left:12px;width:min(350px,calc(100vw - 24px));z-index:9999;background:white;border:1px solid #222;padding:14px;box-shadow:0 4px 20px #0002;font:13px/1.5 monospace;box-sizing:border-box}.guideTop,.guideActions{display:flex;justify-content:space-between;align-items:center}.guideFocus{outline:2px dashed #555!important;outline-offset:4px}#shopHint{position:fixed;z-index:90;background:white;color:#111;border:1px solid #aaa;padding:6px 9px;font:12px/1.4 monospace;max-width:85vw;pointer-events:none}.guidePulse{animation:guidePulse 1s ease-in-out 3}@keyframes guidePulse{50%{filter:drop-shadow(0 0 5px #666)}}#lang{cursor:pointer;border:1px solid #999;padding:4px;max-width:110px} @media(prefers-reduced-motion:reduce){.guidePulse{animation:none}}
 footer #help{font-weight:700;animation:helpTextBlink 1.8s ease-in-out infinite;transform:none;outline:none;box-shadow:none}footer #help.help-used{animation:none}@keyframes helpTextBlink{0%,100%{opacity:1}50%{opacity:.35}}@media(prefers-reduced-motion:reduce){footer #help{animation:none}}
+/* Mobile project layout: separate navigation, stage and controls. */
+@media(max-width:700px){
+body:has(#scene .performance-title){height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+body:has(#scene .performance-title) header,body:has(#scene .performance-title) footer{position:relative;inset:auto;left:auto;right:auto;background:#fff;padding:8px 12px;gap:6px;min-width:0}
+body:has(#scene .performance-title) header{padding-top:max(8px,env(safe-area-inset-top));flex-wrap:wrap;font-size:11px}
+body:has(#scene .performance-title) header div{flex:1;min-width:0;gap:3px}
+body:has(#scene .performance-title) footer{padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid #eee;min-height:44px}
+body:has(#scene .performance-title) #viewport{position:relative;inset:auto;min-height:0;overflow:hidden}
+#scene:has(.performance-title){display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px 10px 8px;overflow:hidden;container-type:size}
+#scene #title.performance-title{position:relative;inset:auto;width:100%;padding:0 4px;align-self:start}
+#scene:has(.performance-title) #machine{position:relative;inset:auto;transform:none;justify-self:center;align-self:end;width:min(88vw,calc((100cqh - 170px)*1250/1286));max-width:100%;height:auto;min-width:0}
+#scene.expanded:has(.performance-title){display:block;padding:6px 12px 8px}
+#scene.expanded:has(.performance-title) #machine{position:relative;inset:auto;transform:none;width:100%!important;height:100%;aspect-ratio:auto;margin:0}
+#scene.expanded:has(.performance-title) #machine #screen{inset:0;width:100%;height:100%}
+body:has(#scene .performance-title) #guidedTour{bottom:65px}
+}
