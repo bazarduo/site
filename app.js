@@ -26,7 +26,13 @@ function positionTour(){if(guide.hidden)return;let r=highlight?.getBoundingClien
 window.addEventListener('resize',positionTour);window.addEventListener('scroll',positionTour,true);
 function startTour(){hint.hidden=true;steps=page==='shop'?[['#rack .rec','drag'],['#rack .pc','pick'],['#lang','language'],['#index','index']]:page==='pc'?[['#screen','screen'],['#machine .star','props'],['#enlarge','enlarge'],['#lang','language'],['#back','back']]:[['.hardware-hit[data-original="Play / pause"]','play'],['.lcdnav',' tabs'],['.tag','gift'],['#enlarge','enlarge'],['#lang','language'],['#back','back']];step=0;showStep()}
 function scheduleHint(){clearTimeout(hintTimer);hint.hidden=true;if(welcome.open||editing||seen.has(page))return;hintTimer=setTimeout(()=>{if(welcome.open||editing||!guide.hidden||!$('#info').hidden)return;let target=document.querySelector(page==='shop'?'#rack .pc':page==='pc'?'#screen':'.lcdplay');if(!target)return;let r=target.getBoundingClientRect();hint.textContent=G(page==='shop'?'hint':page==='pc'?'screen':'play');hint.hidden=false;hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,r.left+r.width/2-hint.offsetWidth/2))+'px';hint.style.top=Math.max(50,Math.min(innerHeight-hint.offsetHeight-60,r.bottom+8))+'px';target.classList.add('guidePulse');setTimeout(()=>{target.classList.remove('guidePulse');hint.hidden=true},5500)},1600)}
-const guideGo=go;go=function(p){clearTour();guideGo(p);$('#help').classList.remove('help-used');};
+const guideGo=go;go=function(p){
+  const changed = p !== page;
+  clearTour();
+  guideGo(p);
+  $('#help').classList.remove('help-used');
+  if (changed) $('#viewport').dispatchEvent(new Event('scenechange'));
+};
 $('#help').onclick=()=>{if(guide.hidden){$('#help').classList.add('help-used');startTour()}else clearTour()};
 const langChange=$('#lang').onchange;$('#lang').onchange=e=>{langChange(e);if(!guide.hidden)showStep();if(!hint.hidden)hint.textContent=G(page==='shop'?'hint':page==='pc'?'screen':'play')};
 $('#scene').addEventListener('pointerdown',()=>{seen.add(page);hint.hidden=true;clearTimeout(hintTimer)},{capture:true});

@@ -34,3 +34,131 @@ body:has(#scene .performance-title) #viewport{position:relative;inset:auto;min-h
 #scene.expanded:has(.performance-title) #machine #screen{inset:0;width:100%;height:100%}
 body:has(#scene .performance-title) #guidedTour{bottom:65px}
 }
+#treasureToggle { font-weight: bold; }
+#treasureToggle[aria-expanded="true"] { text-decoration: underline; }
+#treasurePanel {
+  grid-area: tray;
+  display: grid;
+  place-items: center;
+  background: #fdfcfb;
+  padding: 5px 8px;
+}
+#treasureItems {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: min(100%, 560px);
+  gap: 4px;
+}
+#treasureItems button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 4px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+#treasureItems button:hover { background: #f8f7f5; }
+@media (max-width: 500px) and (min-height: 480px) {
+  #treasureItems { grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 235px); }
+}
+#treasureItems img, .treasurePlacement img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+#treasureStage { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.treasurePlacement {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(44px, 11vw, 115px);
+  aspect-ratio: 1;
+}
+.treasurePlacement:focus-within { z-index: 1; }
+.treasureMove {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+.treasureRemove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 19px;
+  opacity: 0;
+  pointer-events: none;
+}
+.treasurePlacement:is(:hover, :focus-within) .treasureRemove {
+  opacity: 1;
+  pointer-events: auto;
+}
+.treasurePlacement.treasureDragging :is(.treasureMove, .treasureRemove) {
+  pointer-events: none;
+}
+.treasurePlacement.treasureDragging .treasureRemove { opacity: 0; }
+
+footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "help toggle enlarge";
+}
+footer #help { grid-area: help; justify-self: start; }
+footer #treasureToggle { grid-area: toggle; }
+footer #enlarge { grid-area: enlarge; justify-self: end; }
+
+/* An open tray gets its own row below the stage. */
+body:has(#treasureToggle[aria-expanded="true"]) {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+body:has(#treasureToggle[aria-expanded="true"]) :is(header, footer) {
+  position: relative;
+  inset: auto;
+  padding: 6px 2vw;
+}
+body:has(#treasureToggle[aria-expanded="true"]) footer {
+  grid-template-areas: "tray tray tray" "help toggle enlarge";
+  gap: 4px;
+  border: 0;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+body:has(#treasureToggle[aria-expanded="true"]) #viewport {
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  container-type: size;
+}
+body:has(#treasureToggle[aria-expanded="true"]) #rack {
+  width: min(74vw, 75cqh);
+  height: min(79vw, 69cqh);
+}
+body:has(#treasureToggle[aria-expanded="true"]) #scene.city #recarea {
+  width: min(92vw, calc(92cqh * 649 / 1772));
+}
+body:has(#treasureToggle[aria-expanded="true"]) #scene.city.expanded #recarea {
+  width: min(90vw, 145cqh);
+  max-height: 90cqh;
+}
+@media (min-width: 701px) {
+  body:has(#treasureToggle[aria-expanded="true"]) #scene:has(.performance-title) #machine {
+    width: min(54vw, 60cqh);
+  }
+  body:has(#treasureToggle[aria-expanded="true"]) #scene.expanded #machine {
+    height: 94cqh;
+    bottom: 3cqh;
+  }
+}

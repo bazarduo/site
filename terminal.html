@@ -63,4 +63,60 @@ async function sendImage(){
  busy=true;button.disabled=true;f.disabled=true;msg(['Uploading…','Enviando…','Enviant…','正在上传…']);
  try{const response=await fetch('https://bazarduo-upload.bazarduo.workers.dev/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Consent':checks[0].checked?'yes':'no','X-Archive-Consent':checks[1].checked?'yes':'no','X-Description':encodeURIComponent(form.querySelector('textarea').value),'X-Turnstile-Token':token},body:file});const data=await response.json();if(!response.ok||!data.success)throw Error('HTTP '+response.status+' / '+(data.error||'Unexpected response'));result.textContent='';return true;}catch(error){msg(['Upload not confirmed.','Envío no confirmado.','Enviament no confirmat.','上传未确认。']);result.textContent+=' ['+error.message+']';return false;}finally{busy=false;button.disabled=false;f.disabled=false;if(widget!==null)turnstile.reset(widget);}
 }
-</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initVerification&render=explicit" async defer></script></html>
+</script><style>
+/* Latin terminal text uses clearer glyphs at small sizes. */
+html:not(:lang(zh)) .machine .terminal {
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: clamp(10px, 3.8vw, 16px) !important;
+  line-height: 1.45;
+}
+html:not(:lang(zh)) .terminal .screen {
+  font-family: inherit;
+  line-height: 1.5;
+}
+html:not(:lang(zh)) .machine .terminal .top {
+  font-size: .85em;
+}
+</style>
+<script>
+(() => {
+  const scroller = document.querySelector('.terminal .screen');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  const input = new AbortController();
+  let timer;
+  let previewing = false;
+  function stopPreview() {
+    clearTimeout(timer);
+    input.abort();
+    if (previewing) scroller.scrollTo({ top: scroller.scrollTop, behavior: 'instant' });
+  }
+
+  function previewScroll() {
+    const overflow = scroller.scrollHeight - scroller.clientHeight;
+    if (document.hidden || overflow <= 1) {
+      timer = setTimeout(previewScroll, 1600);
+      return;
+    }
+
+    previewing = true;
+    const distance = Math.min(overflow, Math.max(24, Math.min(64, scroller.clientHeight / 3)));
+    scroller.scrollTo({ top: distance, behavior: 'smooth' });
+    timer = setTimeout(() => {
+      scroller.scrollTo({ top: 0, behavior: 'smooth' });
+      timer = setTimeout(previewScroll, 2600);
+    }, 1400);
+  }
+
+  const options = { capture: true, passive: true, signal: input.signal };
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click']) {
+    document.addEventListener(type, event => {
+      if (event.isTrusted) stopPreview();
+    }, options);
+  }
+  reducedMotion.addEventListener('change', stopPreview, { signal: input.signal });
+  timer = setTimeout(previewScroll, 1600);
+})();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initVerification&render=explicit" async defer></script></html>
