@@ -271,3 +271,13 @@ body:has(#treasureToggle[aria-expanded="true"]) #scene.city.expanded #recarea {
     transform: translateX(-50%);
   }
 }
+
+#rack .shelf-motion { animation: shelf-motion 2.8s ease-in-out infinite alternate; }
+@keyframes shelf-motion {
+  from { left: var(--shelf-start); }
+  to { left: calc(var(--shelf-start) + 10%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rack .shelf-motion { animation: none; }
+}
+footer #enlarge { min-width: 44px; }
