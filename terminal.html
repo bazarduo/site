@@ -64,6 +64,11 @@ async function sendImage(){
  try{const response=await fetch('https://bazarduo-upload.bazarduo.workers.dev/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Consent':checks[0].checked?'yes':'no','X-Archive-Consent':checks[1].checked?'yes':'no','X-Description':encodeURIComponent(form.querySelector('textarea').value),'X-Turnstile-Token':token},body:file});const data=await response.json();if(!response.ok||!data.success)throw Error('HTTP '+response.status+' / '+(data.error||'Unexpected response'));result.textContent='';return true;}catch(error){msg(['Upload not confirmed.','Envío no confirmado.','Enviament no confirmat.','上传未确认。']);result.textContent+=' ['+error.message+']';return false;}finally{busy=false;button.disabled=false;f.disabled=false;if(widget!==null)turnstile.reset(widget);}
 }
 </script><style>
+.terminal #clock {
+  margin-inline-end: clamp(18px, 13vw, 48px);
+  white-space: nowrap;
+}
+
 /* Latin terminal text uses clearer glyphs at small sizes. */
 html:not(:lang(zh)) .machine .terminal {
   font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
